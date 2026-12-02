@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Умное кольцо</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;background:#0a0b0a;color:#eef0ec;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 48px}
+section{margin:0 0 36px}
+h2{font-weight:600;font-size:20px;margin:0 0 10px}
+video{display:block;background:#000;border-radius:6px;max-width:100%}
+.wide{width:100%;height:auto}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.row .mk{flex:1 1 640px;min-width:0;width:100%}
+.row .fl{flex:0 0 auto;height:min(70vh,640px);width:auto}
+.lz .mk{margin-top:12px;width:100%}
+.seg{display:inline-flex;border:1px solid #2a2f29;border-radius:8px;overflow:hidden;margin:0 0 10px}
+.seg button{font:inherit;color:#eef0ec;background:#161916;border:0;padding:7px 14px;cursor:pointer}
+.seg button+button{border-left:1px solid #2a2f29}
+.seg button[aria-pressed="true"]{background:#B2FF66;color:#0b0c0b;font-weight:600}
+@media(max-width:700px){.row .fl{height:60vh}}
+</style></head><body><main>
+
+<section><h2>Октябрь</h2>
+<video class="wide" src="v/Oktyabr.mp4" autoplay muted loop playsinline></video>
+</section>
+
+<section class="lz" data-sync><h2>Лужники</h2>
+<video class="wide" src="v/Luzhniki.mp4" muted playsinline preload="auto"></video>
+<video class="mk" data-lead src="v/Luzhniki_maket.mp4" muted playsinline preload="auto"></video>
+</section>
+
+<section data-sync><h2>Башня Останкино</h2>
+<div class="seg"><button data-v="1" aria-pressed="true">Без затемнения</button><button data-v="2" aria-pressed="false">Появление</button><button data-v="3" aria-pressed="false">Затухание</button></div>
+<div class="row">
+<video class="mk" data-lead src="v/Bashnya_maket.mp4" muted playsinline preload="auto"></video>
+<video class="fl" id="bf" src="v/Bashnya_1.mp4" muted playsinline preload="auto"></video>
+</div>
+</section>
+
+</main>
+<script>
+// синхрон без перемоток во время показа: старт вместе, перезапуск всех на стыке петли (по ведущему макету)
+document.querySelectorAll('[data-sync]').forEach(sec=>{
+  const vs=[...sec.querySelectorAll('video')],lead=sec.querySelector('[data-lead]');
+  vs.forEach(v=>v.loop=false);
+  const go=()=>{vs.forEach(v=>{v.pause();v.currentTime=0});Promise.all(vs.map(v=>v.play())).catch(()=>{})};
+  const ready=v=>new Promise(r=>v.readyState>3?r():v.addEventListener('canplaythrough',r,{once:true}));
+  lead.addEventListener('ended',go);
+  vs.filter(v=>v!==lead).forEach(v=>v.addEventListener('ended',()=>{if(!lead.ended&&lead.duration-lead.currentTime>0.2){v.currentTime=lead.currentTime;v.play()}}));
+  sec.go=go;sec.ready=()=>Promise.all(vs.map(ready));
+  sec.ready().then(go);
+});
+const bs=document.querySelector('#bf').closest('section'),bf=document.getElementById('bf');
+bs.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  bs.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  bf.src='v/Bashnya_'+b.dataset.v+'.mp4';bf.load();bs.ready().then(bs.go);
+});
+</script>
+</body></html>
