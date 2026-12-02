@@ -2,29 +2,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Башня Останкино</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
+:root{color-scheme:dark;--acc:#B2FF66;--line:#262b25}*{box-sizing:border-box}
 html,body{margin:0;background:#0a0b0a;color:#eef0ec;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1500px;margin:0 auto;padding:20px 16px 40px}
 h1{font-weight:600;font-size:20px;margin:0 0 12px}
-video{display:block;background:#000;border-radius:6px;max-width:100%}
-.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.stage{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#000;border-radius:8px;padding:8px}
+.stage:fullscreen{justify-content:center;flex-wrap:nowrap}
+video{display:block;background:#000;max-width:100%}
 .mk{flex:1 1 640px;min-width:0;width:100%}
-.fl{flex:0 0 auto;height:min(80vh,720px);width:auto}
+.fl{flex:0 0 auto;height:min(78vh,720px);width:auto}
+.tl{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.tl input[type=range]{flex:1;accent-color:var(--acc);height:26px;cursor:pointer}
+.t{font-variant-numeric:tabular-nums;color:#8b9189;font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.ctl button{font:inherit;color:#eef0ec;background:#1a1d1a;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:38px}
+.ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 @media(max-width:700px){.fl{height:60vh}}
 </style></head><body><main>
 <h1>Башня Останкино</h1>
-<div class="row">
-<video class="mk" id="mk" src="v/Bashnya_maket.mp4" muted playsinline preload="auto"></video>
-<video class="fl" id="fl" src="v/Bashnya_1.mp4" muted playsinline preload="auto"></video>
+<section data-grp data-fps="30" data-nf="900">
+<div class="stage">
+<video class="mk" data-lead src="v/Bashnya_maket.mp4" playsinline preload="auto"></video>
+<video class="fl" src="v/Bashnya_1.mp4" playsinline preload="auto"></video>
 </div>
+<div class="ctl"></div>
+</section>
 </main>
-<script>
-// синхрон без перемоток во время показа: старт вместе, перезапуск обоих на стыке петли
-const a=document.getElementById('mk'),b=document.getElementById('fl');
-a.loop=false;b.loop=false;
-function go(){[a,b].forEach(v=>{v.pause();v.currentTime=0});Promise.all([a.play(),b.play()]).catch(()=>{})}
-a.addEventListener('ended',go);
-b.addEventListener('ended',()=>{if(!a.ended&&a.duration-a.currentTime>0.2){b.currentTime=a.currentTime;b.play()}});
-Promise.all([a,b].map(v=>new Promise(r=>v.readyState>3?r():v.addEventListener('canplaythrough',r,{once:true})))).then(go);
-</script>
+<script src="sync.js"></script>
 </body></html>
