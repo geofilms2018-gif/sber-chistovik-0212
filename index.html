@@ -17,16 +17,28 @@ video{display:block;background:#000;max-width:100%}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
 .ctl button{font:inherit;color:#eef0ec;background:#1a1d1a;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:38px}
 .ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.stage{position:relative}
+.num{position:absolute;left:14px;top:10px;z-index:2;font:700 56px/1 system-ui,sans-serif;color:#fff;text-shadow:0 2px 12px #000}
+section{margin:0 0 36px}
 @media(max-width:700px){.fl{height:60vh}}
 </style></head><body><main>
 <h1>Башня Останкино</h1>
+
 <section data-grp data-fps="30" data-nf="900">
-<div class="stage">
-<video class="mk" data-lead src="v/Bashnya_maket.mp4" playsinline preload="auto"></video>
-<video class="fl" src="v/Bashnya_1.mp4" playsinline preload="auto"></video>
+<div class="stage"><span class="num">1</span>
+<video class="mk" data-lead src="v/Bashnya_maket.mp4" poster="p/Bashnya_maket.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video class="fl" src="v/Bashnya_1.mp4" poster="p/Bashnya_1.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+</div>
+<div class="ctl"></div>
+</section>
+
+<section data-grp data-fps="30" data-nf="900">
+<div class="stage"><span class="num">2</span>
+<video class="mk" data-lead src="v/Avrora_maket.mp4" poster="p/Avrora_maket.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+<video class="fl" src="v/Avrora_1.mp4" poster="p/Avrora_1.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video>
 </div>
 <div class="ctl"></div>
 </section>
 </main>
-<script src="sync.js"></script>
+<script src="sync.js?v=2"></script>
 </body></html>
